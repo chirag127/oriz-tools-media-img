@@ -27,16 +27,10 @@ export default function CropOverlay({ src, imgW, imgH, onChange }: Props) {
     [imgW, imgH, onChange],
   )
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: emit the initial box once on mount
   useEffect(() => {
     emit(box)
-  }, []) // initial
-
-  const frac = (clientX: number, clientY: number) => {
-    const el = wrapRef.current
-    if (!el) return { fx: 0, fy: 0 }
-    const r = el.getBoundingClientRect()
-    return { fx: (clientX - r.left) / r.width, fy: (clientY - r.top) / r.height }
-  }
+  }, [])
 
   const onMove = (e: PointerEvent) => {
     if (mode.current === 'none') return
@@ -46,7 +40,7 @@ export default function CropOverlay({ src, imgW, imgH, onChange }: Props) {
     const dx = (e.clientX - start.current.mx) / r.width
     const dy = (e.clientY - start.current.my) / r.height
     setBox((prev) => {
-      let next = { ...prev }
+      const next = { ...prev }
       if (mode.current === 'move') {
         next.x = Math.min(Math.max(0, start.current.bx + dx), 1 - prev.w)
         next.y = Math.min(Math.max(0, start.current.by + dy), 1 - prev.h)

@@ -32,6 +32,8 @@ const TABS: { id: Tab; label: string; desc: string }[] = [
   { id: 'strip', label: 'Strip EXIF', desc: 'Remove all metadata + GPS' },
 ]
 
+const revoke = (u: string) => u?.startsWith('blob:') && URL.revokeObjectURL(u)
+
 export default function Studio() {
   const [img, setImg] = useState<LoadedImage | null>(null)
   const [file, setFile] = useState<File | null>(null)
@@ -65,8 +67,6 @@ export default function Studio() {
 
   const dropRef = useRef<HTMLDivElement>(null)
   const fileRef = useRef<HTMLInputElement>(null)
-
-  const revoke = (u: string) => u && u.startsWith('blob:') && URL.revokeObjectURL(u)
 
   const accept = useCallback(async (f: File) => {
     if (!f.type.startsWith('image/')) {
