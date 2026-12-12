@@ -1,8 +1,63 @@
 ---
 import Base from '../layouts/Base.astro'
 import Studio from '../components/Studio.tsx'
----
 
+const tools = [
+  { name: 'Resize', brief: 'Scale to a max box or a percent. Never upscales unless you allow it.' },
+  { name: 'Crop', brief: 'Drag a region on the preview and keep only that part.' },
+  { name: 'Compress', brief: 'Shrink the file to a target size with a web worker.' },
+  { name: 'Convert', brief: 'Switch between PNG, JPEG and WebP.' },
+  { name: 'Strip EXIF', brief: 'Remove all metadata and GPS by re-encoding the image.' },
+  { name: 'Remove background', brief: 'Cut out the subject with an opt-in on-device model.' },
+]
+const steps = [
+  ['Add an image', 'Drop a file or pick one. It is decoded in your browser.'],
+  ['Pick a tool', 'Choose resize, crop, compress, convert or strip EXIF and set the options.'],
+  ['Download', 'Compare before and after, then save the result.'],
+]
+const faqs = [
+  ['Is my image uploaded?', 'No. Every operation runs in your browser with canvas. Nothing is sent to a server.'],
+  ['Does it remove EXIF and GPS data?', 'Yes. Every output is re-encoded through a canvas, which never copies metadata.'],
+  ['Which formats work?', 'You can open PNG, JPEG, WebP, GIF and BMP files. You can save as PNG, JPEG or WebP.'],
+  ['Does it cost anything?', 'No. It is free, with no sign-up.'],
+]
+---
 <Base>
-  <Studio client:load />
+  <div class="mx-auto w-full max-w-none">
+    <div class="space-y-2">
+      <h1 class="text-3xl font-bold tracking-tight sm:text-4xl">Image toolkit that stays in your browser</h1>
+      <p class="text-lg text-muted-foreground">Resize, crop, compress, convert and scrub EXIF. No upload, no sign-up.</p>
+    </div>
+    <section id="studio" class="mt-6 scroll-mt-4">
+      <Studio client:load />
+    </section>
+    <h2 id="tools" class="mt-10 scroll-mt-4 text-xl font-semibold">Tools</h2>
+    <ul class="mt-3 grid gap-4 [grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr))]">
+      {tools.map((t) => (
+        <li class="h-full rounded-lg border bg-card p-4">
+          <h3 class="text-lg font-semibold">{t.name}</h3>
+          <p class="mt-1 text-sm text-muted-foreground">{t.brief}</p>
+        </li>
+      ))}
+    </ul>
+    <h2 id="how" class="mt-10 scroll-mt-4 text-xl font-semibold">How it works</h2>
+    <ol class="mt-3 grid gap-4 sm:grid-cols-3">
+      {steps.map(([title, text], i) => (
+        <li class="rounded-lg border p-4">
+          <p class="text-sm font-medium text-muted-foreground">Step {i + 1}</p>
+          <h3 class="mt-1 font-semibold">{title}</h3>
+          <p class="mt-2 text-sm text-muted-foreground">{text}</p>
+        </li>
+      ))}
+    </ol>
+    <h2 id="faq" class="mt-10 scroll-mt-4 text-xl font-semibold">Frequently asked questions</h2>
+    <div class="mt-3 divide-y rounded-lg border">
+      {faqs.map(([q, a]) => (
+        <details class="group p-4">
+          <summary class="cursor-pointer list-none font-medium [&::-webkit-details-marker]:hidden">{q}</summary>
+          <p class="mt-3 text-sm text-muted-foreground">{a}</p>
+        </details>
+      ))}
+    </div>
+  </div>
 </Base>

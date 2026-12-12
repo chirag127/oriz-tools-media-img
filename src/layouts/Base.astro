@@ -1,36 +1,53 @@
 ---
 import '../styles/global.css'
-import OzToolShell from '@chirag127/oz-chrome/components/OzToolShell.astro'
+import Base from '@chirag127/oriz-shell/BaseLayout.astro'
+import Footer from '@chirag127/oriz-shell/Footer.astro'
+import Header from '@chirag127/oriz-shell/Header.astro'
+import Sidebar from '@chirag127/oriz-shell/Sidebar.astro'
 
 interface Props {
   title?: string
   description?: string
 }
 const {
-  title = 'oriz-img — client-side image toolkit',
-  description = 'Resize, crop, compress, convert (PNG/JPEG/WebP) and strip EXIF metadata from images — 100% in your browser. No upload, no signup.',
+  title = 'Oriz Image: client-side image toolkit',
+  description = 'Resize, crop, compress, convert (PNG/JPEG/WebP) and strip EXIF metadata from images, 100% in your browser. No upload, no signup.',
 } = Astro.props
----
 
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="generator" content={Astro.generator} />
-    <title>{title}</title>
-    <meta name="description" content={description} />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
-    <meta property="og:type" content="website" />
-    <link rel="canonical" href="https://img.oriz.in/" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-  </head>
-  <body>
-    <OzToolShell site="img" title="Image toolkit" wordmarkHref="https://oriz.in">
-      <a slot="nav" href="https://oriz.in">oriz.in</a>
-      <a slot="footer" href="https://github.com/chirag127/oriz-img">Source</a>
-      <slot />
-    </OzToolShell>
-  </body>
-</html>
+const tools = [
+  { label: 'Resize', href: '/#tools' },
+  { label: 'Crop', href: '/#tools' },
+  { label: 'Compress', href: '/#tools' },
+  { label: 'Convert', href: '/#tools' },
+  { label: 'Strip EXIF', href: '/#tools' },
+]
+const nav = [
+  { label: 'Studio', href: '/#studio' },
+  { label: 'FAQ', href: '/#faq' },
+]
+const side = [
+  { label: 'Image studio', href: '/' },
+  { label: 'Tools', href: '/#tools' },
+  { label: 'How it works', href: '/#how' },
+  { label: 'FAQ', href: '/#faq' },
+]
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'Oriz Image',
+    url: 'https://img.oriz.in/',
+    description,
+    applicationCategory: 'MultimediaApplication',
+    operatingSystem: 'Any',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  },
+]
+---
+<Base title={title} description={description} siteName="Oriz Image" siteUrl="https://img.oriz.in" jsonLd={jsonLd} isAppPage>
+  <link slot="head" rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <Header slot="header" name="Oriz Image" homeHref="/" badge="IMG" section="Image" nav={nav} tools={tools} />
+  <Sidebar slot="sidebar" items={side} label="Image sections" />
+  <slot />
+  <Footer slot="footer" name="Oriz Image" blurb={description} sectionTitle="Image" links={nav} toolsTitle="Tools" tools={tools} more={[{ label: 'Source', href: 'https://github.com/chirag127/oriz-img' }]} credit="Your images never leave your browser." />
+</Base>

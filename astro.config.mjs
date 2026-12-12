@@ -2,7 +2,7 @@
 import { defineConfig } from 'astro/config'
 import react from '@astrojs/react'
 import sitemap from '@astrojs/sitemap'
-import AstroPWA from '@vite-pwa/astro'
+import { AstroPWAIntegration as AstroPWA } from '@vite-pwa/astro'
 import tailwindcss from '@tailwindcss/vite'
 
 // https://astro.build
@@ -29,8 +29,8 @@ export default defineConfig({
         categories: ['productivity'],
         description:
           'Resize, crop, compress, convert and strip EXIF from images — 100% in your browser.',
-        background_color: '#0b0a09',
-        theme_color: '#e2571f',
+        background_color: '#ffffff',
+        theme_color: '#171717',
         icons: [
           { src: '/icons/icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
           { src: '/icons/icon-256.png', sizes: '256x256', type: 'image/png', purpose: 'any' },

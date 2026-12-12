@@ -1,4 +1,4 @@
-import { downloadBlob, formatBytes, onDropZone } from '@chirag127/oz-file'
+import { downloadBlob, formatBytes, onDropZone } from '../lib/file'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import BeforeAfter from './BeforeAfter'
 import CropOverlay from './CropOverlay'
@@ -147,12 +147,19 @@ export default function Studio() {
     setAiErr('')
     setAiText('')
     try {
-      const { vision } = await import('@chirag127/oz-ai')
+      const { createAiClient } = await import('@chirag127/oz-ai')
       const dataUrl = await toDataURL(img, 512, 'jpeg', 65)
-      const out = await vision(
-        'Write one concise, descriptive alt-text sentence (max 18 words) for this image. Plain text only, no quotes.',
-        dataUrl,
-      )
+      const out = await createAiClient().chat({
+        messages: [
+          {
+            role: 'user',
+            content: [
+              { type: 'text', text: 'Write one concise, descriptive alt-text sentence (max 18 words) for this image. Plain text only, no quotes.' },
+              { type: 'image_url', image_url: { url: dataUrl } },
+            ],
+          },
+        ],
+      }).text
       setAiText(out.trim())
     } catch {
       setAiErr('AI unavailable right now — all providers busy. Core tools still work.')
@@ -194,12 +201,10 @@ export default function Studio() {
 
   return (
     <div className="studio">
-      {!img && <Hero />}
-
       <label ref={dropRef} className="drop" htmlFor="file-in">
-        <div className="drop__icon" aria-hidden="true">🎞️</div>
+        <div className="drop__icon" aria-hidden="true">🖼️</div>
         <div>
-          <strong>{img ? 'Load a different frame' : 'Drop an image or click to browse'}</strong>
+          <strong>{img ? 'Load a different image' : 'Drop an image or click to browse'}</strong>
           <div className="drop__hint">PNG · JPEG · WebP · GIF · BMP — never leaves your browser</div>
         </div>
         <input
@@ -215,13 +220,13 @@ export default function Studio() {
       {img && (
         <div className="work">
           <div className="panel">
-            <h2>Contact sheet</h2>
+            <h2>Preview</h2>
             {afterUrl && tab !== 'crop' ? (
               <BeforeAfter before={beforeUrl} after={afterUrl} alt={img.name} />
             ) : tab === 'crop' && previewUrl ? (
               <CropOverlay src={previewUrl} imgW={img.width} imgH={img.height} onChange={setCropRect} />
             ) : (
-              <img className="preview" src={beforeUrl} alt={img.name} />
+              <img className="preview checker" src={beforeUrl} alt={img.name} />
             )}
             <div className="meta">
               <span>
@@ -237,7 +242,7 @@ export default function Studio() {
           </div>
 
           <div className="panel">
-            <h2>Develop</h2>
+            <h2>Options</h2>
             <div className="tabs" role="tablist" aria-label="Tools">
               {TABS.map((t) => (
                 <button
@@ -282,7 +287,7 @@ export default function Studio() {
 
             <div className="actions">
               <button className="btn btn--primary" onClick={run} disabled={busy}>
-                {busy ? <span className="spinner" /> : null} {busy ? ' Developing…' : label(tab)}
+                {busy ? <span className="spinner" /> : null} {busy ? ' Working…' : label(tab)}
               </button>
               <button className="btn btn--ghost" onClick={download} disabled={!resultBlob}>
                 ⬇ Download {resultBlob ? `(${formatBytes(resultBlob.size)})` : ''}
@@ -327,29 +332,6 @@ function guessFmt(type: string): Fmt {
 }
 function MIMEof(f: Fmt): string {
   return f === 'png' ? 'image/png' : f === 'webp' ? 'image/webp' : 'image/jpeg'
-}
-
-function Hero() {
-  return (
-    <section className="hero">
-      <span className="hero__kicker">Safelight on</span>
-      <h1 className="hero__title">
-        The <em>darkroom</em> for your images.
-      </h1>
-      <p className="hero__sub">
-        Resize, crop, compress, convert and scrub EXIF — developed entirely in your browser. No upload, no signup, no
-        pixel leaves this tab.
-      </p>
-      <div className="features">
-        {TABS.map((t) => (
-          <div className="feat" key={t.id}>
-            <h3>{t.label}</h3>
-            <p>{t.desc}</p>
-          </div>
-        ))}
-      </div>
-    </section>
-  )
 }
 
 interface CtlProps {

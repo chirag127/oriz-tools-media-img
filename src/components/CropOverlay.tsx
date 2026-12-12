@@ -73,7 +73,7 @@ export default function CropOverlay({ src, imgW, imgH, onChange }: Props) {
 
   return (
     <div ref={wrapRef} className="cropwrap">
-      <img className="preview" src={src} alt="crop source" />
+      <img className="preview checker" src={src} alt="crop source" />
       <div
         className="cropbox"
         style={{
