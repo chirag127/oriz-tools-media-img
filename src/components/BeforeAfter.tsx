@@ -1,3 +1,4 @@
+import { Badge } from '@chirag127/oriz-shell/ui/badge'
 import { useCallback, useRef, useState } from 'react'
 
 interface Props {
@@ -38,8 +39,8 @@ export default function BeforeAfter({ before, after, alt = 'preview' }: Props) {
       <div className="ba__after" style={{ clipPath: `inset(0 0 0 ${pos}%)` }}>
         <img src={after} alt={`${alt} after`} />
       </div>
-      <span className="ba__label ba__label--before">Original</span>
-      <span className="ba__label ba__label--after">Result</span>
+      <Badge className="absolute top-2 left-2 bg-black/60 text-white">Original</Badge>
+      <Badge className="absolute top-2 right-2 bg-black/60 text-white">Result</Badge>
       <div
         className="ba__handle"
         style={{ left: `${pos}%` }}
