@@ -16,9 +16,9 @@
   "dependencies": {
     "@astrojs/react": "^7.1.10",
     "@astrojs/sitemap": "^3.7.7",
-    "@chirag127/oriz-design": "file:../oriz-kit/packages/oriz-design",
-    "@chirag127/oriz-shell": "file:../oriz-kit/packages/oriz-shell",
-    "@chirag127/oz-ai": "file:../oriz-kit/packages/ai",
+    "@chirag127/oriz-design": "file:../../../../kit/packages/oriz-design",
+    "@chirag127/oriz-shell": "file:../../../../kit/packages/oriz-shell",
+    "@chirag127/oz-ai": "file:../../../../kit/packages/ai",
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^7.5.1",
     "browser-image-compression": "^2.0.2",

@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
     paths:
-      - gh-info/**
+      - site/gh-info/**
       - .github/workflows/gh-pages-info.yml
   workflow_dispatch:
 
@@ -24,6 +24,6 @@ jobs:
         uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: ./gh-info
+          publish_dir: ./site/gh-info
           publish_branch: gh-pages
           force_orphan: true

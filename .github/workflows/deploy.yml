@@ -24,17 +24,20 @@ jobs:
           node-version: 22
 
       - name: "Resolve file deps to npm registry"
+        working-directory: site
         run: |
           sed -i 's|"file:\.\./design-system/packages/oz-ai"|"^0.3.1"|g; s|"file:\.\./design-system/packages/oz-chrome"|"^0.1.0"|g; s|"file:\.\./design-system/packages/oz-file"|"^0.1.0"|g; s|"file:\.\./design-system/packages/oz-tokens-base"|"^0.1.0"|g' package.json
           rm -f package-lock.json
 
-      - run: npm install --legacy-peer-deps
+      - working-directory: site
+        run: npm install --legacy-peer-deps
 
-      - run: npm run build
+      - working-directory: site
+        run: npm run build
 
       - name: Deploy to Cloudflare Pages
         uses: cloudflare/wrangler-action@v4
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy dist --project-name=oriz-img --branch=main
+          command: pages deploy site/dist --project-name=oriz-img --branch=main
