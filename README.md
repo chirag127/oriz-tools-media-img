@@ -2,7 +2,7 @@
 
 > Client-side image toolkit — resize, crop, compress, convert (PNG/JPEG/WebP) & strip EXIF. 100% in-browser, no upload.
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![License: AGPL-3.0-or-later](https://img.shields.io/badge/License-AGPL--3.0--or--later-blue.svg)](LICENSE)
 [![GitHub stars](https://img.shields.io/github/stars/chirag127/oriz-img?style=social)](https://github.com/chirag127/oriz-img/stargazers)
 [![Last commit](https://img.shields.io/github/last-commit/chirag127/oriz-img)](https://github.com/chirag127/oriz-img/commits)
 [![Built with Astro](https://img.shields.io/badge/Built%20with-Astro-BC52EE?logo=astro&logoColor=white)](https://astro.build)
@@ -116,4 +116,4 @@ Stable.
 
 ## License
 
-MIT © 2026 Chirag Singhal · chirag@oriz.in
+AGPL-3.0-or-later © 2026 Chirag Singhal · chirag@oriz.in
