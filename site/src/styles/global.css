@@ -1,7 +1,12 @@
 @import '@chirag127/oriz-design/globals.css';
-@source '../../node_modules/@chirag127/oriz-shell/src';
-@source '../../node_modules/@chirag127/oriz-shell/dist';
+@import '@chirag127/oriz-shell/shell.css';
 
-html { font-size: 18px; }
-body { font-family: var(--font-sans); line-height: 1.6; }
-code, kbd, samp { font-family: var(--font-mono); }
+.image-page { min-width: 0; overflow-wrap: anywhere; }
+.image-page :where(h1, h2, h3) { text-wrap: balance; }
+.image-page p { line-height: 1.65; text-wrap: pretty; }
+.image-page summary { border-radius: var(--radius); }
+.image-page summary:hover { color: var(--muted-foreground); }
+.image-page summary:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 4px;
+}

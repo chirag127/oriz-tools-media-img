@@ -39,8 +39,8 @@ export default function BeforeAfter({ before, after, alt = 'preview' }: Props) {
       <div className="ba__after" style={{ clipPath: `inset(0 0 0 ${pos}%)` }}>
         <img src={after} alt={`${alt} after`} />
       </div>
-      <Badge className="absolute top-2 left-2 bg-black/60 text-white">Original</Badge>
-      <Badge className="absolute top-2 right-2 bg-black/60 text-white">Result</Badge>
+      <Badge variant="secondary" className="absolute top-2 left-2">Original</Badge>
+      <Badge variant="secondary" className="absolute top-2 right-2">Result</Badge>
       <div
         className="ba__handle"
         style={{ left: `${pos}%` }}

@@ -217,7 +217,7 @@ export default function Studio() {
   const spin = <span className="size-4 animate-spin rounded-full border-2 border-current border-t-transparent" aria-hidden="true" />
 
   return (
-    <div className="grid gap-6">
+    <div className="image-studio grid gap-6">
       <Card
         ref={dropRef}
         className="drop items-center border-2 border-dashed px-6 py-12 text-center transition-colors hover:border-primary hover:bg-muted [&.is-dragover]:border-primary [&.is-dragover]:bg-muted"
@@ -226,7 +226,7 @@ export default function Studio() {
           🖼️
         </div>
         <p className="font-semibold">{img ? 'Load a different image' : 'Drop an image or browse'}</p>
-        <p className="text-sm text-muted-foreground">PNG · JPEG · WebP · GIF · BMP — never leaves your browser</p>
+        <p className="max-w-prose text-sm text-muted-foreground">PNG · JPEG · WebP · GIF · BMP — never leaves your browser</p>
         <Button type="button" onClick={() => fileRef.current?.click()}>
           Choose image
         </Button>
@@ -244,8 +244,8 @@ export default function Studio() {
       {err && !img && <p className="text-sm text-destructive">{err}</p>}
 
       {img && (
-        <div className="grid grid-cols-1 gap-6 min-[900px]:grid-cols-[minmax(0,1.4fr)_minmax(300px,0.9fr)] min-[900px]:items-start">
-          <Card>
+        <div className="grid min-w-0 grid-cols-1 gap-6 xl:grid-cols-[minmax(0,1.4fr)_minmax(300px,0.9fr)] xl:items-start">
+          <Card className="min-w-0">
             <CardHeader>
               <CardTitle>Preview</CardTitle>
             </CardHeader>
@@ -263,7 +263,7 @@ export default function Studio() {
                   {formatBytes(img.size)}
                 </span>
                 {stats && (
-                  <span className="flex items-center gap-2">
+                  <span className="flex flex-wrap items-center gap-2 tabular-nums">
                     Result: <strong className="text-foreground">{formatBytes(stats.out)}</strong>
                     {stats.pct > 0 ? (
                       <Badge>−{stats.pct}%</Badge>
@@ -276,7 +276,7 @@ export default function Studio() {
             </CardContent>
           </Card>
 
-          <Card>
+          <Card className="min-w-0">
             <CardHeader>
               <CardTitle>Options</CardTitle>
             </CardHeader>
@@ -317,7 +317,7 @@ export default function Studio() {
                   {busy ? spin : null}
                   {busy ? 'Working…' : label(tab)}
                 </Button>
-                <Button variant="outline" onClick={download} disabled={!resultBlob}>
+                <Button variant="outline" className="h-auto min-h-9 max-w-full whitespace-normal" onClick={download} disabled={!resultBlob}>
                   ⬇ Download {resultBlob ? `(${formatBytes(resultBlob.size)})` : ''}
                 </Button>
               </div>

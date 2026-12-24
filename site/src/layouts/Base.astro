@@ -46,8 +46,8 @@ const jsonLd = [
 ---
 <Base title={title} description={description} siteName="Oriz Image" siteUrl="https://img.oriz.in" jsonLd={jsonLd} isAppPage>
   <link slot="head" rel="icon" href="/favicon.svg" type="image/svg+xml" />
-  <Header slot="header" name="Oriz Image" homeHref="/" badge="IMG" section="Image" nav={nav} tools={tools} />
+  <Header slot="header" name="Oriz Image" homeHref="/" badge="IMG" section="Image" nav={nav} tools={tools} sidebar={{ items: side, label: 'Image sections' }} />
   <Sidebar slot="sidebar" items={side} label="Image sections" />
   <slot />
-  <Footer slot="footer" name="Oriz Image" blurb={description} sectionTitle="Image" links={nav} toolsTitle="Tools" tools={tools} more={[{ label: 'Source', href: 'https://github.com/chirag127/oriz-img' }]} credit="Your images never leave your browser." />
+  <Footer slot="footer" name="Oriz Image" blurb={description} sectionTitle="Image" links={nav} toolsTitle="Tools" tools={tools} more={[{ label: 'Source', href: 'https://github.com/chirag127/oriz-img' }]} legalBase="https://oriz.in" credit="Your images never leave your browser." />
 </Base>

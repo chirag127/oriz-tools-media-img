@@ -46,8 +46,8 @@ export function clampCrop(
   imgW: number,
   imgH: number,
 ): { x: number; y: number; width: number; height: number } {
-  const cx = Math.min(Math.max(0, Math.round(x)), imgW)
-  const cy = Math.min(Math.max(0, Math.round(y)), imgH)
+  const cx = Math.min(Math.max(0, Math.round(x)), imgW - 1)
+  const cy = Math.min(Math.max(0, Math.round(y)), imgH - 1)
   const cw = Math.min(Math.max(1, Math.round(w)), imgW - cx)
   const ch = Math.min(Math.max(1, Math.round(h)), imgH - cy)
   return { x: cx, y: cy, width: cw, height: ch }

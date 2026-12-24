@@ -50,6 +50,10 @@ describe('clampCrop', () => {
     expect(r.x).toBe(0)
     expect(r.y).toBe(0)
   })
+  it('keeps a pixel when the crop origin rounds to the image edge', () => {
+    expect(clampCrop(9.6, 9.6, 0.5, 0.5, 10, 10)).toEqual({ x: 9, y: 9, width: 1, height: 1 })
+    expect(clampCrop(20, 20, 5, 5, 10, 10)).toEqual({ x: 9, y: 9, width: 1, height: 1 })
+  })
   it('rounds fractional coords', () => {
     expect(clampCrop(10.4, 10.6, 50.5, 49.4, 200, 200)).toEqual({ x: 10, y: 11, width: 51, height: 49 })
   })

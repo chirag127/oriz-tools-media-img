@@ -1,3 +1,8 @@
+.image-studio { min-width: 0; overflow-wrap: anywhere; }
+.image-studio :where(input, [role="slider"]):focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 4px;
+}
 .checker { background: repeating-conic-gradient(var(--muted) 0% 25%, var(--card) 0% 50%) 0 0 / 22px 22px; }
 .ba { position: relative; width: 100%; overflow: hidden; border-radius: calc(var(--radius) * .8); user-select: none; touch-action: none; }
 .ba img { display: block; width: 100%; height: auto; pointer-events: none; }
@@ -9,6 +14,15 @@
   background: var(--primary); color: var(--primary-foreground); display: grid; place-items: center; font-weight: 700;
 }
 .preview { width: 100%; border-radius: calc(var(--radius) * .8); display: block; }
-.cropwrap { position: relative; touch-action: none; }
+.cropwrap { position: relative; overflow: hidden; border-radius: calc(var(--radius) * .8); touch-action: none; }
 .cropbox { position: absolute; border: 2px solid var(--primary); box-shadow: 0 0 0 9999px rgb(0 0 0 / .5); cursor: move; }
 .crophandle { position: absolute; right: -7px; bottom: -7px; width: 14px; height: 14px; background: var(--primary); border-radius: 3px; cursor: nwse-resize; }
+
+@media (prefers-reduced-motion: reduce) {
+  .image-studio .animate-spin { animation: none; }
+  .image-studio .drop { transition: none; }
+}
+
+@media (forced-colors: active) {
+  .image-studio :where(input, [role="slider"]):focus-visible { outline-color: Highlight; }
+}

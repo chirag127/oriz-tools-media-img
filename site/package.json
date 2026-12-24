@@ -1,7 +1,7 @@
 {
   "name": "oriz-img",
   "version": "0.2.0",
-  "license": "AGPL-3.0-or-later",
+  "license": "MIT",
   "private": true,
   "type": "module",
   "description": "Client-side image toolkit: resize, crop, compress, convert (png/jpeg/webp), EXIF strip. 100% in-browser, no upload.",
