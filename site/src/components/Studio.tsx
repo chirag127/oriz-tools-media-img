@@ -3,13 +3,13 @@ import { downloadBlob, formatBytes, onDropZone } from '../lib/file'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import BeforeAfter from './BeforeAfter'
 import CropOverlay from './CropOverlay'
-import { Badge } from '@chirag127/oriz-shell/ui/badge'
-import { Button } from '@chirag127/oriz-shell/ui/button'
-import { Card, CardContent, CardHeader, CardTitle } from '@chirag127/oriz-shell/ui/card'
-import { Input } from '@chirag127/oriz-shell/ui/input'
-import { Label } from '@chirag127/oriz-shell/ui/label'
-import { NativeSelect } from '@chirag127/oriz-shell/ui/native-select'
-import { Tabs, TabsList, TabsTrigger } from '@chirag127/oriz-shell/ui/tabs'
+import { Badge } from '@chirag127/oriz-ui/badge'
+import { Button } from '@chirag127/oriz-ui/button'
+import { Card, CardContent, CardHeader, CardTitle } from '@chirag127/oriz-ui/card'
+import { Input } from '@chirag127/oriz-ui/input'
+import { Label } from '@chirag127/oriz-ui/label'
+import { NativeSelect } from '@chirag127/oriz-ui/native-select'
+import { Tabs, TabsList, TabsTrigger } from '@chirag127/oriz-ui/tabs'
 import '../styles/studio.css'
 import {
   type CropRect,
@@ -270,9 +270,9 @@ export default function Studio() {
             </CardHeader>
             <CardContent className="grid gap-4">
               <Tabs value={tab} onValueChange={(v) => resetResult(v as Tab)}>
-                <TabsList aria-label="Tools" className="h-auto w-full flex-wrap justify-start">
+                <TabsList aria-label="Tools" className="h-auto w-full flex-wrap justify-start gap-1">
                   {TABS.map((t) => (
-                    <TabsTrigger key={t.id} value={t.id} className="flex-none">
+                    <TabsTrigger key={t.id} value={t.id} className="h-11 flex-none">
                       {t.label}
                     </TabsTrigger>
                   ))}

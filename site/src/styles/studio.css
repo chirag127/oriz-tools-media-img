@@ -10,13 +10,14 @@
 .ba__after img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
 .ba__handle { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--primary); cursor: ew-resize; }
 .ba__grip {
-  position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 38px; height: 38px; border-radius: 999px;
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 44px; height: 44px; border-radius: 999px;
   background: var(--primary); color: var(--primary-foreground); display: grid; place-items: center; font-weight: 700;
 }
 .preview { width: 100%; border-radius: calc(var(--radius) * .8); display: block; }
 .cropwrap { position: relative; overflow: hidden; border-radius: calc(var(--radius) * .8); touch-action: none; }
 .cropbox { position: absolute; border: 2px solid var(--primary); box-shadow: 0 0 0 9999px rgb(0 0 0 / .5); cursor: move; }
-.crophandle { position: absolute; right: -7px; bottom: -7px; width: 14px; height: 14px; background: var(--primary); border-radius: 3px; cursor: nwse-resize; }
+.crophandle { position: absolute; right: -22px; bottom: -22px; width: 44px; height: 44px; cursor: nwse-resize; }
+.crophandle::after { content: ''; position: absolute; inset: 15px; background: var(--primary); border-radius: 3px; pointer-events: none; }
 
 @media (prefers-reduced-motion: reduce) {
   .image-studio .animate-spin { animation: none; }

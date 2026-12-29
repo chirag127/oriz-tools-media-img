@@ -1,9 +1,9 @@
 ---
 import '../styles/global.css'
-import Base from '@chirag127/oriz-shell/BaseLayout.astro'
-import Footer from '@chirag127/oriz-shell/Footer.astro'
-import Header from '@chirag127/oriz-shell/Header.astro'
-import Sidebar from '@chirag127/oriz-shell/Sidebar.astro'
+import Base from '@chirag127/oriz-astro/BaseLayout.astro'
+import Footer from '@chirag127/oriz-astro/Footer.astro'
+import Header from '@chirag127/oriz-astro/Header.astro'
+import Sidebar from '@chirag127/oriz-astro/Sidebar.astro'
 import { pwaInfo } from 'virtual:pwa-info'
 
 interface Props {
@@ -56,8 +56,8 @@ const jsonLd = [
       registerSW({ immediate: true })
     </script>
   </Fragment>
-  <Header slot="header" name="Oriz Image" homeHref={base} badge="IMG" section="Image" nav={nav} tools={tools} sidebar={{ items: side, label: 'Image sections' }} />
+  <Header slot="header" name="Oriz Image" homeHref={base} nav={nav} tools={tools} sidebar={{ items: side, label: 'Image sections' }} />
   <Sidebar slot="sidebar" items={side} label="Image sections" />
   <slot />
-  <Footer slot="footer" name="Oriz Image" blurb={description} sectionTitle="Image" links={nav} toolsTitle="Tools" tools={tools} more={[{ label: 'Source', href: 'https://github.com/chirag127/oriz-img' }]} legalBase="https://oriz.in" credit="Local editing; external AI captions only on request." />
+  <Footer slot="footer" name="Oriz Image" blurb={description} sectionTitle="Image" links={nav} toolsTitle="Tools" tools={tools} more={[{ label: 'Source', href: 'https://github.com/chirag127/oriz-img' }]} legalBase="https://oriz.in" home={{ label: 'Oriz home', href: 'https://oriz.in/' }} legal={[{ label: 'Privacy policy', href: '/legal/privacy/' }, { label: 'Terms of use', href: '/legal/terms/' }, { label: 'Cookies', href: '/legal/cookies/' }]} license="MIT" sourceHref="https://github.com/chirag127" copyright={`© ${new Date().getFullYear()} Oriz by Chirag Singhal. Open source under `} credit="Local editing; external AI captions only on request." />
 </Base>

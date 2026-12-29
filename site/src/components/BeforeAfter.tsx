@@ -1,4 +1,4 @@
-import { Badge } from '@chirag127/oriz-shell/ui/badge'
+import { Badge } from '@chirag127/oriz-ui/badge'
 import { useCallback, useRef, useState } from 'react'
 
 interface Props {
