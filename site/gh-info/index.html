@@ -6,7 +6,7 @@
     <title>About oriz Image Studio — project info</title>
     <meta
       name="description"
-      content="About oriz Image Studio: a free, 100% in-browser image toolkit — resize, crop, compress, convert, strip EXIF, AI alt-text. This is the project info page; the live app is at img.oriz.in."
+      content="About oriz Image Studio: local resize, crop, compress, convert and EXIF removal, with optional external AI captions. App destination: oriz.in/apps/images/."
     />
     <link
       rel="icon"
@@ -15,9 +15,18 @@
   <link rel="stylesheet" href="./oriz-design.css" />
   <script>
     const theme = matchMedia('(prefers-color-scheme: dark)');
-    const applyTheme = () => document.documentElement.classList.toggle('dark', theme.matches);
+    const applyTheme = () => {
+      let choice;
+      try { choice = localStorage.getItem('theme'); } catch {}
+      const dark = choice === 'dark' || (choice !== 'light' && theme.matches);
+      document.documentElement.classList.toggle('dark', dark);
+      document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
+    };
     applyTheme();
     theme.addEventListener('change', applyTheme);
+    addEventListener('storage', (event) => {
+      if (event.key === 'theme' || event.key === null) applyTheme();
+    });
   </script>
   <style>
     .oriz-static .oriz-page { max-width: 52rem; padding-block: clamp(2rem, 6vw, 4rem); }
@@ -46,21 +55,20 @@
       <span class="badge">Project info · not the app</span>
       <h1>oriz Image Studio</h1>
       <p class="lede">
-        A free image toolkit — resize, crop, compress, convert, strip EXIF, and AI alt-text —
-        that runs <strong>100% in your browser</strong>. This page describes the project. The
-        live tool is a separate site.
+        A free image toolkit with <strong>local editing</strong> and optional external AI captions.
+        This page describes the project. The tool is a separate site.
       </p>
 
       <div class="cta">
-        <a class="primary" href="https://img.oriz.in">Open the app →</a>
+        <a class="primary" href="https://oriz.in/apps/images/">Open the app →</a>
         <a href="https://github.com/chirag127/oriz-img">Source on GitHub</a>
-        <a href="https://img.oriz.in/llms.txt">llms.txt</a>
+        <a href="https://oriz.in/apps/images/llms.txt">llms.txt</a>
       </div>
 
       <h2>What it is</h2>
       <p>
-        Image toolkit — resize, crop, compress, convert, EXIF strip, AI alt-text. Point it at any
-        image and get a web-ready file without uploading anything anywhere.
+        Resize, crop, compress, convert and strip EXIF locally. Optional Generate alt-text sends
+        a resized image to external providers; use it only for images you are comfortable sharing.
       </p>
 
       <h2>Key features</h2>
@@ -70,7 +78,7 @@
           <li><strong>Compress</strong> — quality dial to shrink file size while staying sharp.</li>
           <li><strong>Crop</strong> — keep just the region you need before export.</li>
           <li><strong>Strip EXIF metadata</strong> — canvas re-encode drops orientation, GPS and camera data.</li>
-          <li><strong>AI alt-text</strong> — accessible descriptions via free in-browser AI, no key.</li>
+          <li><strong>AI alt-text</strong> — suggested descriptions from external providers, only on request.</li>
         </ul>
       </div>
 
@@ -78,21 +86,21 @@
       <div class="oriz-card">
         <ul>
           <li>Client-only <strong>Astro</strong> static site — no server-side image handling.</li>
-          <li>AI alt-text via <strong>g4f</strong> through <code>@chirag127/oz-ai</code> (keyless, multi-provider failover).</li>
+          <li>Optional external AI captions through <code>@chirag127/oriz-ai</code>.</li>
           <li><strong>PWA-installable</strong> — works offline once loaded.</li>
-          <li><strong>100% in-browser</strong> — no upload, no signup, nothing stored.</li>
+          <li><strong>Local core editing</strong> — no signup; external AI receives a resized image only on request.</li>
         </ul>
       </div>
 
       <p class="note" style="margin-top: 1.5rem">
         For AI/agents: machine-readable summaries at
-        <a href="https://img.oriz.in/llms.txt">/llms.txt</a> and
-        <a href="https://img.oriz.in/llms-full.txt">/llms-full.txt</a>.
+        <a href="https://oriz.in/apps/images/llms.txt">/llms.txt</a> and
+        <a href="https://oriz.in/apps/images/llms-full.txt">/llms-full.txt</a>.
       </p>
 
       <footer>
         <p>
-          Live app: <a href="https://img.oriz.in">img.oriz.in</a> ·
+          Live app: <a href="https://oriz.in/apps/images/">oriz.in/apps/images/</a> ·
           Source: <a href="https://github.com/chirag127/oriz-img">github.com/chirag127/oriz-img</a> ·
           MIT licensed.
         </p>

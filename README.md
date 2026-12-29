@@ -1,15 +1,15 @@
 # oriz-img
 
-> Client-side image toolkit — resize, crop, compress, convert (PNG/JPEG/WebP) & strip EXIF. 100% in-browser, no upload.
+> Local image editing — resize, crop, compress, convert (PNG/JPEG/WebP) and strip EXIF. Optional AI captions send a resized image to external providers.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![GitHub stars](https://img.shields.io/github/stars/chirag127/oriz-img?style=social)](https://github.com/chirag127/oriz-img/stargazers)
 [![Last commit](https://img.shields.io/github/last-commit/chirag127/oriz-img)](https://github.com/chirag127/oriz-img/commits)
 [![Built with Astro](https://img.shields.io/badge/Built%20with-Astro-BC52EE?logo=astro&logoColor=white)](https://astro.build)
 
-**Live app:** https://img.oriz.in · **About:** https://chirag127.github.io/oriz-img/ · **Repo:** https://github.com/chirag127/oriz-img
+**Live app:** https://oriz.in/apps/images/ · **About:** https://chirag127.github.io/oriz-img/ · **Repo:** https://github.com/chirag127/oriz-img
 
-A darkroom for your images that runs entirely in the browser: resize, crop, compress, convert between PNG / JPEG / WebP, and strip EXIF metadata — with optional AI background removal. Every pixel is processed in this tab via native `<canvas>` + `createImageBitmap`; nothing is ever uploaded, and heavy libraries load only when you use them so first paint stays instant.
+Resize, crop, compress, convert between PNG / JPEG / WebP, and strip EXIF locally using `<canvas>` and `createImageBitmap`. Optional background removal downloads an on-device model. Generate alt-text sends a resized image to external AI providers only when requested; do not use it for images you are unwilling to share.
 
 ⭐ If this is useful, please [star the repo](https://github.com/chirag127/oriz-img/stargazers) — it helps others find it.
 
@@ -26,8 +26,8 @@ flowchart TD
         Exif[Strip EXIF<br/>re-encode via canvas]
         BgRemove[Background removal<br/>@imgly opt-in lazy model]
     end
-    Canvas[[native canvas / createImageBitmap<br/>images never leave the tab]]
-    AI{{"optional keyless AI alt-text<br/>@chirag127/oz-ai (g4f)"}}
+    Canvas[[local canvas / createImageBitmap editing]]
+    AI{{"optional external AI alt-text<br/>@chirag127/oriz-ai"}}
     CF[(Cloudflare Pages<br/>static host)]
 
     You --> Shell --> Canvas
@@ -43,7 +43,7 @@ flowchart TD
 - **Convert** — PNG · JPEG · WebP with a quality slider (JPEG/WebP).
 - **Strip EXIF** — re-encodes through canvas, dropping all EXIF/GPS/camera metadata.
 - **Background removal** — opt-in, lazy `@imgly/background-removal` (~40 MB model, warned before load).
-- **AI alt-text** — optional caption via `@chirag127/oz-ai` (keyless g4f multi-provider failover; degrades gracefully offline).
+- **AI alt-text** — optional caption via `@chirag127/oriz-ai`; sends a resized image to external providers only on request. Core tools remain usable if AI is unavailable.
 - **Before/after slider** — signature wipe comparison of original vs. result.
 - **PWA-installable** — works offline after first load. No backend, no telemetry.
 
@@ -75,7 +75,7 @@ oriz-img/
 
 ## Screenshots
 
-See the live app in action at **https://img.oriz.in**.
+See the live app in action at **https://oriz.in/apps/images/**.
 
 ## Quick start
 
@@ -91,13 +91,13 @@ npm run deploy    # build + wrangler pages deploy (Cloudflare Pages)
 
 ## Configuration
 
-Fully client-side — **no environment variables required**. Images never leave your browser. The optional AI alt-text uses `@chirag127/oz-ai` (keyless g4f/gpt4free), so there is no API key to configure.
+Core editing needs no environment variables and processes images locally. Optional AI alt-text uses `@chirag127/oriz-ai` and sends a resized copy to external providers after you choose Generate alt-text. Provider availability is not guaranteed.
 
 ## Part of the oriz family
 
 One of ~80 sites in the [oriz](https://blog.oriz.in) family — a fleet of small, fast, client-side tools that run **$0 on the Cloudflare free tier**.
 
-> **Hosting:** the canonical live app is served from **Cloudflare Pages** at [img.oriz.in](https://img.oriz.in). GitHub Pages serves a separate info/landing page at [chirag127.github.io/oriz-img](https://chirag127.github.io/oriz-img/).
+> **Hosting:** the canonical live app is served from **Cloudflare Pages** at [oriz.in/apps/images/](https://oriz.in/apps/images/). GitHub Pages serves a separate info/landing page at [chirag127.github.io/oriz-img](https://chirag127.github.io/oriz-img/).
 
 ## Related projects
 

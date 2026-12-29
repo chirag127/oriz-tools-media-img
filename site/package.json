@@ -4,7 +4,7 @@
   "license": "MIT",
   "private": true,
   "type": "module",
-  "description": "Client-side image toolkit: resize, crop, compress, convert (png/jpeg/webp), EXIF strip. 100% in-browser, no upload.",
+  "description": "Local image editing: resize, crop, compress, convert and strip EXIF. Optional AI captions send a resized image to external providers.",
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
@@ -19,7 +19,7 @@
     "@astrojs/sitemap": "^3.7.7",
     "@chirag127/oriz-design": "file:../../../../oriz-misc/subs/oriz-kit/packages/oriz-design",
     "@chirag127/oriz-shell": "file:../../../../oriz-misc/subs/oriz-kit/packages/oriz-shell",
-    "@chirag127/oz-ai": "file:../../../../oriz-misc/subs/oriz-kit/packages/oz-ai",
+    "@chirag127/oriz-ai": "file:vendor/chirag127-oriz-ai-4.1.0.tgz",
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^7.5.1",
     "browser-image-compression": "^2.0.2",

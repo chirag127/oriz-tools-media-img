@@ -7,21 +7,24 @@ import tailwindcss from '@tailwindcss/vite'
 
 // https://astro.build
 export default defineConfig({
-  site: 'https://img.oriz.in',
+  site: 'https://oriz.in',
+  base: '/apps/images/',
+  trailingSlash: 'always',
   output: 'static',
   integrations: [
     react(),
     sitemap(),
     AstroPWA({
       registerType: 'autoUpdate',
+      scope: '/apps/images/',
       injectRegister: 'auto',
       includeAssets: ['favicon.svg', 'icons/apple-touch-icon.png'],
       manifest: {
         name: 'oriz Image',
         short_name: 'Image',
-        id: '/',
-        start_url: '/',
-        scope: '/',
+        id: '/apps/images/',
+        start_url: '/apps/images/',
+        scope: '/apps/images/',
         display: 'standalone',
         orientation: 'any',
         lang: 'en',
@@ -32,23 +35,23 @@ export default defineConfig({
         background_color: '#ffffff',
         theme_color: '#171717',
         icons: [
-          { src: '/icons/icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
-          { src: '/icons/icon-256.png', sizes: '256x256', type: 'image/png', purpose: 'any' },
-          { src: '/icons/icon-384.png', sizes: '384x384', type: 'image/png', purpose: 'any' },
-          { src: '/icons/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
-          { src: '/icons/maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
-          { src: '/icons/icon.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any' },
+          { src: '/apps/images/icons/icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
+          { src: '/apps/images/icons/icon-256.png', sizes: '256x256', type: 'image/png', purpose: 'any' },
+          { src: '/apps/images/icons/icon-384.png', sizes: '384x384', type: 'image/png', purpose: 'any' },
+          { src: '/apps/images/icons/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
+          { src: '/apps/images/icons/maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+          { src: '/apps/images/icons/icon.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any' },
         ],
         screenshots: [
           {
-            src: '/screenshots/desktop.png',
+            src: '/apps/images/screenshots/desktop.png',
             sizes: '1280x800',
             type: 'image/png',
             form_factor: 'wide',
             label: 'oriz Image darkroom studio — desktop',
           },
           {
-            src: '/screenshots/mobile.png',
+            src: '/apps/images/screenshots/mobile.png',
             sizes: '412x915',
             type: 'image/png',
             label: 'oriz Image darkroom studio — mobile',
@@ -57,10 +60,11 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: ['**/*.{js,css,html,ico,png,svg,webmanifest,woff,woff2}'],
-        navigateFallback: '/',
+        navigateFallback: '/apps/images/',
+        navigateFallbackDenylist: [/^\/apps\/images\/\.well-known\//],
         runtimeCaching: [
           {
-            urlPattern: ({ url }) => url.origin === self.location.origin,
+            urlPattern: ({ url }) => url.origin === self.location.origin && url.pathname.startsWith('/apps/images/'),
             handler: 'NetworkFirst',
             options: {
               cacheName: 'oriz-img-runtime',

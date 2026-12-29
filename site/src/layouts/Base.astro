@@ -4,39 +4,42 @@ import Base from '@chirag127/oriz-shell/BaseLayout.astro'
 import Footer from '@chirag127/oriz-shell/Footer.astro'
 import Header from '@chirag127/oriz-shell/Header.astro'
 import Sidebar from '@chirag127/oriz-shell/Sidebar.astro'
+import { pwaInfo } from 'virtual:pwa-info'
 
 interface Props {
   title?: string
   description?: string
 }
+const base = import.meta.env.BASE_URL
+const appUrl = new URL(base, Astro.site ?? 'https://oriz.in').href
 const {
   title = 'Oriz Image: client-side image toolkit',
-  description = 'Resize, crop, compress, convert (PNG/JPEG/WebP) and strip EXIF metadata from images, 100% in your browser. No upload, no signup.',
+  description = 'Resize, crop, compress, convert and strip EXIF locally. Optional AI captions send a resized image to external providers. No signup.',
 } = Astro.props
 
 const tools = [
-  { label: 'Resize', href: '/#tools' },
-  { label: 'Crop', href: '/#tools' },
-  { label: 'Compress', href: '/#tools' },
-  { label: 'Convert', href: '/#tools' },
-  { label: 'Strip EXIF', href: '/#tools' },
+  { label: 'Resize', href: `${base}#tools` },
+  { label: 'Crop', href: `${base}#tools` },
+  { label: 'Compress', href: `${base}#tools` },
+  { label: 'Convert', href: `${base}#tools` },
+  { label: 'Strip EXIF', href: `${base}#tools` },
 ]
 const nav = [
-  { label: 'Studio', href: '/#studio' },
-  { label: 'FAQ', href: '/#faq' },
+  { label: 'Studio', href: `${base}#studio` },
+  { label: 'FAQ', href: `${base}#faq` },
 ]
 const side = [
-  { label: 'Image studio', href: '/' },
-  { label: 'Tools', href: '/#tools' },
-  { label: 'How it works', href: '/#how' },
-  { label: 'FAQ', href: '/#faq' },
+  { label: 'Image studio', href: base },
+  { label: 'Tools', href: `${base}#tools` },
+  { label: 'How it works', href: `${base}#how` },
+  { label: 'FAQ', href: `${base}#faq` },
 ]
 const jsonLd = [
   {
     '@context': 'https://schema.org',
     '@type': 'WebApplication',
     name: 'Oriz Image',
-    url: 'https://img.oriz.in/',
+    url: appUrl,
     description,
     applicationCategory: 'MultimediaApplication',
     operatingSystem: 'Any',
@@ -44,10 +47,17 @@ const jsonLd = [
   },
 ]
 ---
-<Base title={title} description={description} siteName="Oriz Image" siteUrl="https://img.oriz.in" jsonLd={jsonLd} isAppPage>
-  <link slot="head" rel="icon" href="/favicon.svg" type="image/svg+xml" />
-  <Header slot="header" name="Oriz Image" homeHref="/" badge="IMG" section="Image" nav={nav} tools={tools} sidebar={{ items: side, label: 'Image sections' }} />
+<Base title={title} description={description} siteName="Oriz Image" siteUrl={appUrl} jsonLd={jsonLd} isAppPage analytics={false}>
+  <Fragment slot="head">
+    <link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml" />
+    {pwaInfo && <Fragment set:html={pwaInfo.webManifest.linkTag} />}
+    <script>
+      import { registerSW } from 'virtual:pwa-register'
+      registerSW({ immediate: true })
+    </script>
+  </Fragment>
+  <Header slot="header" name="Oriz Image" homeHref={base} badge="IMG" section="Image" nav={nav} tools={tools} sidebar={{ items: side, label: 'Image sections' }} />
   <Sidebar slot="sidebar" items={side} label="Image sections" />
   <slot />
-  <Footer slot="footer" name="Oriz Image" blurb={description} sectionTitle="Image" links={nav} toolsTitle="Tools" tools={tools} more={[{ label: 'Source', href: 'https://github.com/chirag127/oriz-img' }]} legalBase="https://oriz.in" credit="Your images never leave your browser." />
+  <Footer slot="footer" name="Oriz Image" blurb={description} sectionTitle="Image" links={nav} toolsTitle="Tools" tools={tools} more={[{ label: 'Source', href: 'https://github.com/chirag127/oriz-img' }]} legalBase="https://oriz.in" credit="Local editing; external AI captions only on request." />
 </Base>

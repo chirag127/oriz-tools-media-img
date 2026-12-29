@@ -1,19 +1,19 @@
 # oriz Image Studio
 
-> Free, 100% in-browser image toolkit — resize, crop, compress, convert (PNG/JPG/WebP), strip EXIF metadata, and generate AI alt-text. No upload, no signup, nothing stored. Every pixel stays on your device.
+> Free local image editing: resize, crop, compress, convert (PNG/JPG/WebP) and strip EXIF. Optional AI alt-text sends a resized image to external providers only when requested. No signup.
 
-Live app: https://img.oriz.in
+Live app: https://oriz.in/apps/images/
 
 ## Tools
 
-- [Resize & convert](https://img.oriz.in): Set exact width/height with aspect lock, export to WebP, JPEG or PNG.
-- [Compress](https://img.oriz.in): Dial quality to shrink file size for the web while keeping images sharp.
-- [Crop](https://img.oriz.in): Crop images in-browser before export.
-- [Strip EXIF metadata](https://img.oriz.in): Canvas re-encode drops orientation, GPS and camera data automatically.
-- [AI alt-text](https://img.oriz.in): Generate accessible alt-text for any image using free in-browser AI, no key required.
+- [Resize & convert](https://oriz.in/apps/images/): Set exact width/height with aspect lock, export to WebP, JPEG or PNG.
+- [Compress](https://oriz.in/apps/images/): Dial quality to shrink file size for the web while keeping images sharp.
+- [Crop](https://oriz.in/apps/images/): Crop images in-browser before export.
+- [Strip EXIF metadata](https://oriz.in/apps/images/): Canvas re-encode drops orientation, GPS and camera data automatically.
+- [AI alt-text](https://oriz.in/apps/images/): Generate a suggested caption by sending a resized image to external AI providers on request. Review generated text for accuracy.
 
 ## About
 
 - [Info page](https://chirag127.github.io/oriz-img/): What oriz Image Studio is, features, tech.
 - [Source](https://github.com/chirag127/oriz-img): MIT-licensed source repo.
-- [Full content](https://img.oriz.in/llms-full.txt): Full site text as markdown for LLM ingestion.
+- [Full content](https://oriz.in/apps/images/llms-full.txt): Full site text as markdown for LLM ingestion.

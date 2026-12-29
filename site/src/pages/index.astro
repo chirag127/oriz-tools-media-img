@@ -16,7 +16,7 @@ const steps = [
   ['Download', 'Compare before and after, then save the result.'],
 ]
 const faqs = [
-  ['Is my image uploaded?', 'No. Every operation runs in your browser with canvas. Nothing is sent to a server.'],
+  ['Is my image uploaded?', 'Resize, crop, compress, convert and metadata removal run locally. Optional AI alt-text sends a resized copy of your image to external providers only when you choose Generate alt-text. Background removal downloads an on-device model when requested.'],
   ['Does it remove EXIF and GPS data?', 'Yes. Every output is re-encoded through a canvas, which never copies metadata.'],
   ['Which formats work?', 'You can open PNG, JPEG, WebP, GIF and BMP files. You can save as PNG, JPEG or WebP.'],
   ['Does it cost anything?', 'No. It is free, with no sign-up.'],
@@ -26,7 +26,7 @@ const faqs = [
   <div class="image-page mx-auto w-full max-w-none">
     <div class="max-w-3xl space-y-3">
       <h1 class="text-3xl font-bold tracking-tight sm:text-4xl">Image toolkit that stays in your browser</h1>
-      <p class="text-lg text-muted-foreground">Resize, crop, compress, convert and scrub EXIF. No upload, no sign-up.</p>
+      <p class="text-lg text-muted-foreground">Resize, crop, compress, convert and scrub EXIF locally. Optional AI captions send a resized image to external providers. No sign-up.</p>
     </div>
     <section id="studio" class="mt-6 scroll-mt-4">
       <Studio client:load />

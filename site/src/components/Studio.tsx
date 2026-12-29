@@ -155,7 +155,7 @@ export default function Studio() {
     setAiErr('')
     setAiText('')
     try {
-      const { createAiClient } = await import('@chirag127/oz-ai')
+      const { createAiClient } = await import('@chirag127/oriz-ai')
       const dataUrl = await toDataURL(img, 512, 'jpeg', 65)
       const out = await createAiClient().chat({
         messages: [
@@ -226,7 +226,7 @@ export default function Studio() {
           🖼️
         </div>
         <p className="font-semibold">{img ? 'Load a different image' : 'Drop an image or browse'}</p>
-        <p className="max-w-prose text-sm text-muted-foreground">PNG · JPEG · WebP · GIF · BMP — never leaves your browser</p>
+        <p className="max-w-prose text-sm text-muted-foreground">PNG · JPEG · WebP · GIF · BMP — core editing stays in your browser. Optional AI captions send a resized image to external providers.</p>
         <Button type="button" onClick={() => fileRef.current?.click()}>
           Choose image
         </Button>
@@ -326,8 +326,9 @@ export default function Studio() {
               <Card size="sm" className="bg-muted">
                 <CardContent className="grid gap-2">
                   <strong>AI caption</strong>
+                  <p id="ai-caption-privacy" className="text-sm text-muted-foreground">Generate alt-text sends a resized copy of this image to external AI providers. Use it only for images you are comfortable sharing. Core editing does not upload your image.</p>
                   <div>
-                    <Button variant="outline" onClick={genAlt} disabled={aiBusy}>
+                    <Button variant="outline" onClick={genAlt} disabled={aiBusy} aria-describedby="ai-caption-privacy">
                       {aiBusy ? spin : '✨'}
                       {aiBusy ? 'Thinking…' : 'Generate alt-text'}
                     </Button>
