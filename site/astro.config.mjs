@@ -61,13 +61,16 @@ export default defineConfig({
       workbox: {
         globPatterns: ['**/*.{js,css,html,ico,png,svg,webmanifest,woff,woff2}'],
         navigateFallback: '/apps/images/',
-        navigateFallbackDenylist: [/^\/apps\/images\/\.well-known\//],
+        navigateFallbackAllowlist: [/^\/apps\/images\//],
+        navigateFallbackDenylist: [/^\/apps\/images\/(?:api|\.well-known)(?:[/?]|$)/],
         runtimeCaching: [
           {
-            urlPattern: ({ url }) => url.origin === self.location.origin && url.pathname.startsWith('/apps/images/'),
+            urlPattern: ({ url }) => url.origin === self.location.origin
+              && url.pathname.startsWith('/apps/images/')
+              && !/^\/apps\/images\/(?:api|\.well-known)(?:\/|$)/.test(url.pathname),
             handler: 'NetworkFirst',
             options: {
-              cacheName: 'oriz-img-runtime',
+              cacheName: 'oriz-app-images-runtime',
               networkTimeoutSeconds: 5,
               expiration: { maxEntries: 100, maxAgeSeconds: 60 * 60 * 24 * 30 },
               cacheableResponse: { statuses: [0, 200] },
