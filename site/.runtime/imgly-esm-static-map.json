@@ -1,0 +1,329 @@
+{
+  "url": "https://esm.sh/@imgly/background-removal@1.7.0/es2022/background-removal.mjs.map",
+  "sources": [
+    {
+      "source": "../esm/npm/@imgly/background-removal@1.7.0/node_modules/node_modules/.pnpm/iota-array@1.0.0/node_modules/iota-array/iota.js",
+      "bytes": 150,
+      "matchedInstalled": false,
+      "sha256": "8aa1aeec498b8747060af6524b26bc3319b249153cc40c50b347617a6c227844"
+    },
+    {
+      "source": "../esm/npm/@imgly/background-removal@1.7.0/node_modules/node_modules/.pnpm/is-buffer@1.1.6/node_modules/is-buffer/index.js",
+      "bytes": 698,
+      "matchedInstalled": false,
+      "sha256": "1586b3e7b873a07da02630b4d173d131c0798995d85fcc37199507ad3ef4e603"
+    },
+    {
+      "source": "../esm/npm/@imgly/background-removal@1.7.0/node_modules/node_modules/.pnpm/ndarray@1.0.19/node_modules/ndarray/ndarray.js",
+      "bytes": 9848,
+      "matchedInstalled": false,
+      "sha256": "23aa792859d13d59cca5e826c92cd119273d138c32d8c2cc4aa5d8b10c0942ab"
+    },
+    {
+      "source": "../esm/npm/@imgly/background-removal@1.7.0/node_modules/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_freeGlobal.js",
+      "bytes": 171,
+      "matchedInstalled": false,
+      "sha256": "0b65c37b3c1ce6d1800cb59a330dde73f1009f0d10eeaf8fd45f7607b87db4c5"
+    },
+    {
+      "source": "../esm/npm/@imgly/background-removal@1.7.0/node_modules/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_root.js",
+      "bytes": 298,
+      "matchedInstalled": false,
+      "sha256": "df58ff96c454ca91ace20d20e6af49b354c70dfba7e737adc00cd23e8ff77168"
+    },
+    {
+      "source": "../esm/npm/@imgly/background-removal@1.7.0/node_modules/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_Symbol.js",
+      "bytes": 116,
+      "matchedInstalled": false,
+      "sha256": "631160c3c0cbd05ec8a3d1934ded4a312504a29f04a00be2b29372d00dd6bc6d"
+    },
+    {
+      "source": "../esm/npm/@imgly/background-removal@1.7.0/node_modules/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_getRawTag.js",
+      "bytes": 1137,
+      "matchedInstalled": false,
+      "sha256": "0023dec54160317b70d52df1d7918638bc16a2869b1bf355f0a4f3e755aa6faf"
+    },
+    {
+      "source": "../esm/npm/@imgly/background-removal@1.7.0/node_modules/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_objectToString.js",
+      "bytes": 563,
+      "matchedInstalled": false,
+      "sha256": "8f1bb6043dc27219e71dfae28900a7f214a0856118a628efeb120169fe46fe8c"
+    },
+    {
+      "source": "../esm/npm/@imgly/background-removal@1.7.0/node_modules/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_baseGetTag.js",
+      "bytes": 790,
+      "matchedInstalled": false,
+      "sha256": "3a9eebe37ba231eff0380b5f76ac5b5fcee4590665642fd052d77aa51c7d063f"
+    },
+    {
+      "source": "../esm/npm/@imgly/background-removal@1.7.0/node_modules/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/isObject.js",
+      "bytes": 731,
+      "matchedInstalled": false,
+      "sha256": "fc44c8f265db1492ea04f777d9e2d8598b44d481f5eb38360cb58c1e45b8cbd9"
+    },
+    {
+      "source": "../esm/npm/@imgly/background-removal@1.7.0/node_modules/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/isFunction.js",
+      "bytes": 991,
+      "matchedInstalled": false,
+      "sha256": "4cf0f598213e142e5d9ad09f17d3611723a9e2e3def000a39edbf38b493b3b08"
+    },
+    {
+      "source": "../esm/npm/@imgly/background-removal@1.7.0/node_modules/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_coreJsData.js",
+      "bytes": 155,
+      "matchedInstalled": false,
+      "sha256": "020778ed390efefeb8ea3cf88873e9e2818784b3e26fa001ec51fa81c71d0392"
+    },
+    {
+      "source": "../esm/npm/@imgly/background-removal@1.7.0/node_modules/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_isMasked.js",
+      "bytes": 562,
+      "matchedInstalled": false,
+      "sha256": "cc641b21108046e4ebe15220dae4f7ad463760596800ebf31d5e53df1b98f152"
+    },
+    {
+      "source": "../esm/npm/@imgly/background-removal@1.7.0/node_modules/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_toSource.js",
+      "bytes": 554,
+      "matchedInstalled": false,
+      "sha256": "a2333d6455d5a8802b8e8d64f0de422f04a4603cf477429d2baabb8021ec9032"
+    },
+    {
+      "source": "../esm/npm/@imgly/background-removal@1.7.0/node_modules/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_baseIsNative.js",
+      "bytes": 1415,
+      "matchedInstalled": false,
+      "sha256": "1557c70dbb11eba112c6f5454e3cbaf7a714656da0db17e0dfe83441a70e31b1"
+    },
+    {
+      "source": "../esm/npm/@imgly/background-removal@1.7.0/node_modules/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_getValue.js",
+      "bytes": 323,
+      "matchedInstalled": false,
+      "sha256": "afff70502a4a536f971f961811013811c177e6f885d1e7e4e41c48c08ea6d6c7"
+    },
+    {
+      "source": "../esm/npm/@imgly/background-removal@1.7.0/node_modules/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_getNative.js",
+      "bytes": 481,
+      "matchedInstalled": false,
+      "sha256": "b93d64fd14cab48b0ad9b0f1b896ee8dcd74d8d5a20ca9cae6f34aa4a68ae9ef"
+    },
+    {
+      "source": "../esm/npm/@imgly/background-removal@1.7.0/node_modules/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_nativeCreate.js",
+      "bytes": 185,
+      "matchedInstalled": false,
+      "sha256": "59c4a564c25a021902259cb237cfa331daf056423d359258ac968c60f51aa324"
+    },
+    {
+      "source": "../esm/npm/@imgly/background-removal@1.7.0/node_modules/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_hashClear.js",
+      "bytes": 279,
+      "matchedInstalled": false,
+      "sha256": "54d4b21fbc05b32b246c4449e27a30628f9d8b6749c08ae965ff8c81af6dad67"
+    },
+    {
+      "source": "../esm/npm/@imgly/background-removal@1.7.0/node_modules/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_hashDelete.js",
+      "bytes": 443,
+      "matchedInstalled": false,
+      "sha256": "eaf93621141b5c23d99a299c6f8620192faf0fcc71f4f00c01ce5de8f98bc92a"
+    },
+    {
+      "source": "../esm/npm/@imgly/background-removal@1.7.0/node_modules/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_hashGet.js",
+      "bytes": 770,
+      "matchedInstalled": false,
+      "sha256": "5aa4530201b81f25dc5609240b855f11a8bdd85d92c6bfb8cb2566758bfeaac7"
+    },
+    {
+      "source": "../esm/npm/@imgly/background-removal@1.7.0/node_modules/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_hashHas.js",
+      "bytes": 624,
+      "matchedInstalled": false,
+      "sha256": "92a91d1122b450660d889520e13f185829e296334b1cc708a7b0009a2c568b71"
+    },
+    {
+      "source": "../esm/npm/@imgly/background-removal@1.7.0/node_modules/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_hashSet.js",
+      "bytes": 596,
+      "matchedInstalled": false,
+      "sha256": "6535755fba2510b74079e573dc12f8c4f750131793d658ace64cf128fd1e0db2"
+    },
+    {
+      "source": "../esm/npm/@imgly/background-removal@1.7.0/node_modules/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_Hash.js",
+      "bytes": 745,
+      "matchedInstalled": false,
+      "sha256": "7221393e8931adc88430d3badefee1568ffccf91a6efcd9dda2be498f4a09551"
+    },
+    {
+      "source": "../esm/npm/@imgly/background-removal@1.7.0/node_modules/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_listCacheClear.js",
+      "bytes": 216,
+      "matchedInstalled": false,
+      "sha256": "e0e283b9176131c84766c243101a75d90566b4577e5c70cc6a38ad6266d805f6"
+    },
+    {
+      "source": "../esm/npm/@imgly/background-removal@1.7.0/node_modules/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/eq.js",
+      "bytes": 797,
+      "matchedInstalled": false,
+      "sha256": "3a51729bde3af1d9bacf9b67e966d8c154e22b02f5e1cecc13f53f7f00889c13"
+    },
+    {
+      "source": "../esm/npm/@imgly/background-removal@1.7.0/node_modules/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_assocIndexOf.js",
+      "bytes": 485,
+      "matchedInstalled": false,
+      "sha256": "b34ff3bbc5cf630e9ea1103eacd7bfcc208347a6b616398e515c7aee821bf8a4"
+    },
+    {
+      "source": "../esm/npm/@imgly/background-removal@1.7.0/node_modules/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_listCacheDelete.js",
+      "bytes": 773,
+      "matchedInstalled": false,
+      "sha256": "4f60c332ff1ea93b47e744cfbeccb8cc65eed33e7bb302d6bad1fb596f70b186"
+    },
+    {
+      "source": "../esm/npm/@imgly/background-removal@1.7.0/node_modules/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_listCacheGet.js",
+      "bytes": 418,
+      "matchedInstalled": false,
+      "sha256": "25d578131e42d496bf92590cc2daa636203fc0512eeab29e2add3ac569921e03"
+    },
+    {
+      "source": "../esm/npm/@imgly/background-removal@1.7.0/node_modules/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_listCacheHas.js",
+      "bytes": 401,
+      "matchedInstalled": false,
+      "sha256": "c091833394e006cf700731a117a75310786726246843f225de698e94f1d1e798"
+    },
+    {
+      "source": "../esm/npm/@imgly/background-removal@1.7.0/node_modules/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_listCacheSet.js",
+      "bytes": 551,
+      "matchedInstalled": false,
+      "sha256": "0696b9f99b4ed89c08725c8acc805b7cc493078ea0fb8d9153bfb920878fa029"
+    },
+    {
+      "source": "../esm/npm/@imgly/background-removal@1.7.0/node_modules/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_ListCache.js",
+      "bytes": 867,
+      "matchedInstalled": false,
+      "sha256": "a8c13a041707d9c96eff21d95a78326b6e2af12b067527bcba22108ce15b600c"
+    },
+    {
+      "source": "../esm/npm/@imgly/background-removal@1.7.0/node_modules/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_Map.js",
+      "bytes": 193,
+      "matchedInstalled": false,
+      "sha256": "014aa839395eedfb215d1a994754db6716ba8c65ff3945b986270a4743b269bb"
+    },
+    {
+      "source": "../esm/npm/@imgly/background-removal@1.7.0/node_modules/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_mapCacheClear.js",
+      "bytes": 391,
+      "matchedInstalled": false,
+      "sha256": "0be01bc64f84e1252f501dbe68d2166eb97ac321bf6638415478ff24a26ac388"
+    },
+    {
+      "source": "../esm/npm/@imgly/background-removal@1.7.0/node_modules/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_isKeyable.js",
+      "bytes": 428,
+      "matchedInstalled": false,
+      "sha256": "207b697e802fc7f957d1275f7da727f59c6673e58ee2078fbc1af56f5f08c0de"
+    },
+    {
+      "source": "../esm/npm/@imgly/background-removal@1.7.0/node_modules/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_getMapData.js",
+      "bytes": 398,
+      "matchedInstalled": false,
+      "sha256": "4ab0307467b45546bd3d8146d67f0e123f2049e6934722653803fe90b3484374"
+    },
+    {
+      "source": "../esm/npm/@imgly/background-removal@1.7.0/node_modules/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_mapCacheDelete.js",
+      "bytes": 448,
+      "matchedInstalled": false,
+      "sha256": "a52b87a49edecdb1b47793b5bb26d41e4bf379c369a420949302e1b1562b5af7"
+    },
+    {
+      "source": "../esm/npm/@imgly/background-removal@1.7.0/node_modules/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_mapCacheGet.js",
+      "bytes": 328,
+      "matchedInstalled": false,
+      "sha256": "bb71dbbe31d7fbd56016b622ea28b4c1ec570a8c910030dc927465737b458a4e"
+    },
+    {
+      "source": "../esm/npm/@imgly/background-removal@1.7.0/node_modules/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_mapCacheHas.js",
+      "bytes": 380,
+      "matchedInstalled": false,
+      "sha256": "5b9c230d5e00aba2d482404cc8dbe327b23ad29325d13a0e49e93cfd0b1bf54d"
+    },
+    {
+      "source": "../esm/npm/@imgly/background-removal@1.7.0/node_modules/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_mapCacheSet.js",
+      "bytes": 487,
+      "matchedInstalled": false,
+      "sha256": "43318a641896356f4b187bee7aad9be1147b766722108a7e7425d7e1ea322bfa"
+    },
+    {
+      "source": "../esm/npm/@imgly/background-removal@1.7.0/node_modules/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/_MapCache.js",
+      "bytes": 867,
+      "matchedInstalled": false,
+      "sha256": "fd27ffa20196943af9cbb4694555582d3045fff54b6f808269e4d3a645c3d886"
+    },
+    {
+      "source": "../esm/npm/@imgly/background-removal@1.7.0/node_modules/node_modules/.pnpm/lodash-es@4.17.21/node_modules/lodash-es/memoize.js",
+      "bytes": 2222,
+      "matchedInstalled": false,
+      "sha256": "2a38b3b9b90e1592565de2168467c3daa6a4a95610cd3afd8890208a7c02c782"
+    },
+    {
+      "source": "../esm/npm/@imgly/background-removal@1.7.0/node_modules/@imgly/background-removal/src/utils.ts",
+      "bytes": 5205,
+      "matchedInstalled": false,
+      "sha256": "c3d73b2b08ceea1d87b2b55b390445e151624d84afce151d0b99c4e57903ad8c"
+    },
+    {
+      "source": "../esm/npm/@imgly/background-removal@1.7.0/node_modules/@imgly/background-removal/src/MimeType.ts",
+      "bytes": 1088,
+      "matchedInstalled": false,
+      "sha256": "0dc1f47666b9127c9f96b5caaad66068b348a0b8ede6560ee58c282bad27edf1"
+    },
+    {
+      "source": "../esm/npm/@imgly/background-removal@1.7.0/node_modules/@imgly/background-removal/src/codecs.ts",
+      "bytes": 2330,
+      "matchedInstalled": false,
+      "sha256": "db4bf55d4983f7b86733a51c09415959232c4e5952eb0a8db5d19d3fe239ab59"
+    },
+    {
+      "source": "../esm/npm/@imgly/background-removal@1.7.0/node_modules/@imgly/background-removal/src/url.ts",
+      "bytes": 476,
+      "matchedInstalled": false,
+      "sha256": "23264ef6a5fe289a431c53c72dee60c2a6c1e42a675a563277efcc7a528658bf"
+    },
+    {
+      "source": "../esm/npm/@imgly/background-removal@1.7.0/node_modules/@imgly/background-removal/src/onnx.ts",
+      "bytes": 3079,
+      "matchedInstalled": false,
+      "sha256": "ce0a97cd137a0db6e4fe3f6859f863ce6b5093939fb5875684027cc91e89654d"
+    },
+    {
+      "source": "../esm/npm/@imgly/background-removal@1.7.0/node_modules/@imgly/background-removal/src/capabilities.js",
+      "bytes": 3855,
+      "matchedInstalled": false,
+      "sha256": "9b5c3152adee4ddbf81a1d0d8308879528c1c9e970374df99b977c1aa1f3d3fc"
+    },
+    {
+      "source": "../esm/npm/@imgly/background-removal@1.7.0/node_modules/@imgly/background-removal/src/resource.ts",
+      "bytes": 3664,
+      "matchedInstalled": false,
+      "sha256": "2fa1ffbf25f55d46770ffbaa94722f0c1f54dbfba5bb4415470ee6e36ccf6c9c"
+    },
+    {
+      "source": "../esm/npm/@imgly/background-removal@1.7.0/node_modules/node_modules/.pnpm/zod@3.24.2/node_modules/zod/lib/index.mjs",
+      "bytes": 156987,
+      "matchedInstalled": false,
+      "sha256": "f4587d736f8f981db3f0234b944e70acd8b1eb7b9a5152b533ff9fc1e5cfebd2"
+    },
+    {
+      "source": "../esm/npm/@imgly/background-removal@1.7.0/node_modules/@imgly/background-removal/package.json",
+      "bytes": 2635,
+      "matchedInstalled": false,
+      "sha256": "a52044df816028e34ae6190e16829d7ec09681ab0397d00722f9d64ed91d4b51"
+    },
+    {
+      "source": "../esm/npm/@imgly/background-removal@1.7.0/node_modules/@imgly/background-removal/src/schema.ts",
+      "bytes": 2815,
+      "matchedInstalled": false,
+      "sha256": "5e2d3d584636da7b6c3782b4de8c1b0e7161d7e177da7f7d1422c20102276680"
+    },
+    {
+      "source": "../esm/npm/@imgly/background-removal@1.7.0/node_modules/@imgly/background-removal/src/inference.ts",
+      "bytes": 1946,
+      "matchedInstalled": false,
+      "sha256": "7472d050bc7cb76ea664703d032ecb46bfa17395e72329504dd63b3c2fa97fd7"
+    },
+    {
+      "source": "../esm/npm/@imgly/background-removal@1.7.0/node_modules/@imgly/background-removal/src/api/v1.ts",
+      "bytes": 4970,
+      "matchedInstalled": false,
+      "sha256": "06491b6b9544fa406a5b38e6d3c2dda1e783eb0881d4aea2c73e79077a4e5c09"
+    }
+  ]
+}

@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import type * as BackgroundRemoval from '@imgly/background-removal'
 import { downloadBlob, formatBytes, onDropZone } from '../lib/file'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import BeforeAfter from './BeforeAfter'
@@ -22,6 +23,7 @@ import {
 } from '../lib/canvas'
 import { type Fmt, renameForOp } from '../lib/imageMath'
 import { generateCaption } from '../lib/caption'
+import { Generations } from '../lib/generations'
 
 type Tab = 'resize' | 'crop' | 'compress' | 'convert' | 'strip'
 
@@ -42,6 +44,7 @@ export default function Studio() {
   const [afterUrl, setAfterUrl] = useState('')
   const [previewUrl, setPreviewUrl] = useState('') // scaled data url for crop overlay
   const [resultBlob, setResultBlob] = useState<Blob | null>(null)
+  const [resultName, setResultName] = useState('')
   const [tab, setTab] = useState<Tab>('resize')
   const [busy, setBusy] = useState(false)
   const [err, setErr] = useState('')
@@ -68,34 +71,68 @@ export default function Studio() {
 
   const dropRef = useRef<HTMLDivElement>(null)
   const fileRef = useRef<HTMLInputElement>(null)
+  const generations = useRef(new Generations()).current
+  const beforeRef = useRef('')
+  const afterRef = useRef('')
+
+  useEffect(() => () => {
+    generations.invalidateImage()
+    revoke(beforeRef.current)
+    revoke(afterRef.current)
+    beforeRef.current = ''
+    afterRef.current = ''
+  }, [generations])
+
+  const invalidateWork = useCallback(() => {
+    generations.invalidateOperation()
+    setBusy(false)
+    setAiBusy(false)
+    setBgBusy(false)
+    setBgMsg('')
+  }, [generations])
 
   const accept = useCallback(async (f: File) => {
     if (!f.type.startsWith('image/')) {
       setErr('Not an image file.')
       return
     }
+    const generation = generations.invalidateImage()
+    invalidateWork()
+    setImg(null)
+    setFile(null)
+    setPreviewUrl('')
+    setCropRect(null)
     setErr('')
     setAiText('')
     setAiErr('')
     setResultBlob(null)
-    setAfterUrl((prev) => {
-      revoke(prev)
-      return ''
-    })
+    revoke(beforeRef.current)
+    revoke(afterRef.current)
+    beforeRef.current = ''
+    afterRef.current = ''
+    setBeforeUrl('')
+    setAfterUrl('')
+    let loaded: LoadedImage | null = null
     try {
-      const loaded = await loadImage(f)
-      setImg(loaded)
+      loaded = await loadImage(f)
+      if (!generations.isImage(generation)) return
+      const preview = await toDataURL(loaded, 900)
+      if (!generations.isImage(generation)) return
+      generations.install(loaded)
+      const image = loaded
+      loaded = null
+      beforeRef.current = URL.createObjectURL(f)
+      setImg(image)
       setFile(f)
-      setBeforeUrl((prev) => {
-        revoke(prev)
-        return URL.createObjectURL(f)
-      })
-      setPreviewUrl(await toDataURL(loaded, 900))
-      if (loaded.width < 2400) setMaxW(Math.min(1600, loaded.width))
+      setBeforeUrl(beforeRef.current)
+      setPreviewUrl(preview)
+      if (image.width < 2400) setMaxW(Math.min(1600, image.width))
     } catch (e) {
-      setErr(`Could not decode image: ${(e as Error).message}`)
+      if (generations.isImage(generation)) setErr(`Could not decode image: ${(e as Error).message}`)
+    } finally {
+      loaded?.bitmap.close()
     }
-  }, [])
+  }, [generations, invalidateWork])
 
   useEffect(() => {
     const el = dropRef.current
@@ -107,6 +144,9 @@ export default function Studio() {
 
   const run = useCallback(async () => {
     if (!img || !file) return
+    invalidateWork()
+    const token = generations.token()
+    const release = generations.acquire()
     setBusy(true)
     setErr('')
     try {
@@ -122,70 +162,81 @@ export default function Studio() {
         // re-encode same format, full quality → drops EXIF/GPS
         blob = await convert(img, outFmt, 95)
       } else {
-        // compress: lazy-load browser-image-compression
+        // Load compression only when requested to keep the initial editor lightweight.
         const { default: imageCompression } = await import('browser-image-compression')
         blob = await imageCompression(file, {
           maxSizeMB: targetMB,
-          useWebWorker: true,
+          useWebWorker: false,
           fileType: MIMEof(fmt),
           initialQuality: quality / 100,
           maxWidthOrHeight: Math.max(img.width, img.height),
         })
       }
+      if (!generations.isCurrent(token)) return
       setResultBlob(blob)
-      setAfterUrl((prev) => {
-        revoke(prev)
-        return URL.createObjectURL(blob)
-      })
+      setResultName(renameForOp(img.name, outFmt, tab === 'strip' ? 'clean' : tab))
+      revoke(afterRef.current)
+      afterRef.current = URL.createObjectURL(blob)
+      setAfterUrl(afterRef.current)
     } catch (e) {
-      setErr((e as Error).message)
+      if (generations.isCurrent(token)) setErr((e as Error).message)
     } finally {
-      setBusy(false)
+      release()
+      if (generations.isCurrent(token)) setBusy(false)
     }
-  }, [img, file, tab, rMode, maxW, maxH, percent, upscale, fmt, quality, targetMB, cropRect, outFmt])
+  }, [img, file, tab, rMode, maxW, maxH, percent, upscale, fmt, quality, targetMB, cropRect, outFmt, generations, invalidateWork])
 
   const download = useCallback(() => {
-    if (!resultBlob || !img) return
-    const op = tab === 'strip' ? 'clean' : tab
-    downloadBlob(resultBlob, renameForOp(img.name, tab === 'strip' ? outFmt : fmt, op))
-  }, [resultBlob, img, tab, fmt, outFmt])
+    if (!resultBlob) return
+    downloadBlob(resultBlob, resultName)
+  }, [resultBlob, resultName])
 
   const genAlt = useCallback(async () => {
     if (!img) return
+    invalidateWork()
+    const token = generations.token()
+    const release = generations.acquire()
     setAiBusy(true)
     setAiErr('')
     setAiText('')
     try {
       const result = await generateCaption(img)
+      if (!generations.isCurrent(token)) return
       setAiText(result.text)
       setAiErr(result.error)
     } finally {
-      setAiBusy(false)
+      release()
+      if (generations.isCurrent(token)) setAiBusy(false)
     }
-  }, [img])
+  }, [img, generations, invalidateWork])
 
   const removeBg = useCallback(async () => {
     if (!file) return
+    invalidateWork()
+    const token = generations.token()
     setBgBusy(true)
-    setBgMsg('Loading model (~40 MB, first run only)…')
+    setBgMsg('Loading model and resources (download size varies)…')
     try {
+      // Load the externally hosted module only after the user requests background removal.
       const bgUrl = 'https://esm.sh/@imgly/background-removal@1.7.0'
-      const { removeBackground } = (await import(/* @vite-ignore */ bgUrl)) as typeof import('@imgly/background-removal')
+      const { removeBackground } = (await import(/* @vite-ignore */ bgUrl)) as typeof BackgroundRemoval
+      if (!generations.isCurrent(token)) return
       setBgMsg('Cutting out subject…')
       const blob = await removeBackground(file)
+      if (!generations.isCurrent(token)) return
       setResultBlob(blob)
+      setResultName(renameForOp(file.name, 'png', 'background'))
       setFmt('png')
-      setAfterUrl((prev) => {
-        revoke(prev)
-        return URL.createObjectURL(blob)
-      })
+      revoke(afterRef.current)
+      afterRef.current = URL.createObjectURL(blob)
+      setAfterUrl(afterRef.current)
       setBgMsg('')
     } catch (e) {
-      setBgMsg(`Background removal failed: ${(e as Error).message}`)
+      if (generations.isCurrent(token)) setBgMsg(`Background removal failed: ${(e as Error).message}`)
     } finally {
-      setBgBusy(false)
+      if (generations.isCurrent(token)) setBgBusy(false)
     }
-  }, [file])
+  }, [file, generations, invalidateWork])
 
   const stats = useMemo(() => {
     if (!img || !resultBlob) return null
@@ -195,12 +246,15 @@ export default function Studio() {
   }, [img, resultBlob])
 
   const resetResult = (next: Tab) => {
+    invalidateWork()
+    setAiText('')
+    setAiErr('')
+    setErr('')
     setTab(next)
     setResultBlob(null)
-    setAfterUrl((p) => {
-      revoke(p)
-      return ''
-    })
+    revoke(afterRef.current)
+    afterRef.current = ''
+    setAfterUrl('')
   }
   const spin = <span className="size-4 animate-spin rounded-full border-2 border-current border-t-transparent" aria-hidden="true" />
 
@@ -330,7 +384,7 @@ export default function Studio() {
                 <CardContent className="grid gap-2">
                   <div className="flex flex-wrap items-center gap-2">
                     <strong>Cut out background</strong>
-                    <Badge variant="secondary">lazy · ~40 MB model, opt-in</Badge>
+                    <Badge variant="secondary">opt-in · model download size varies</Badge>
                   </div>
                   <div>
                     <Button variant="outline" onClick={removeBg} disabled={bgBusy}>
@@ -494,7 +548,7 @@ function Controls(p: CtlProps) {
         </Field>
         {fmtSelect}
         {qualitySlider}
-        <p className={hint}>Uses browser-image-compression in a web worker (lazy-loaded on run).</p>
+        <p className={hint}>Uses bundled browser-image-compression on the main thread (lazy-loaded on run).</p>
       </div>
     )
 

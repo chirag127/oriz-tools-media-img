@@ -1,0 +1,11 @@
+{
+  "command": "node npm-cli.js install --offline --ignore-scripts --legacy-peer-deps --no-audit --no-fund --no-progress --package-lock=true --no-save",
+  "quarantine": "C:\\ws\\repos\\own\\public\\oriz-site\\subs\\oriz-tools\\subs\\oriz-tools-media-img\\site\\.runtime\\image-corrupt-binding-1.6.0-quarantine",
+  "lockBefore": "4c7a87a2639c7a90062b5ac0c68a753c7fef6f4fced12ef7304b2f140246aa66",
+  "lockAfter": "4c7a87a2639c7a90062b5ac0c68a753c7fef6f4fced12ef7304b2f140246aa66",
+  "exit": 0,
+  "signal": null,
+  "error": null,
+  "stdout": "\nadded 1 package in 5s\n",
+  "stderr": ""
+}

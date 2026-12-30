@@ -1,0 +1,67 @@
+# oriz Image Studio — full site content
+
+> Free local image toolkit: resize, crop, compress, convert PNG/JPG/WebP and strip EXIF. Optional AI alt-text sends a resized image to external providers only when requested. No signup.
+
+Live app: https://oriz.in/apps/images/
+Source: https://github.com/chirag127/oriz-img
+License: MIT
+
+## Hero
+
+**Darkroom, in your browser.**
+
+Resize, crop, compress, convert and strip EXIF locally in your browser. Optional AI captions send a resized image to external providers; core editing does not upload your image.
+
+## What you can do
+
+### Resize & convert
+Set an exact width and height with aspect-ratio lock, then export to WebP, JPEG or PNG. Ideal for producing web-ready assets at precise dimensions.
+
+### Compress
+Dial in a quality level to shrink file size for the web while keeping images sharp. Uses in-browser image compression so nothing leaves your machine.
+
+### Crop
+Crop images in-browser before export to keep only the region you need.
+
+### Strip EXIF metadata
+Re-encoding an image through an HTML canvas drops orientation, GPS location and camera metadata automatically — a privacy-safe way to share photos without leaking where or how they were taken.
+
+### AI alt-text
+Generate a suggested alt-text sentence using @chirag127/oriz-ai. Choosing Generate alt-text sends a resized image to external providers. Use only images you are comfortable sharing and review generated descriptions for accuracy.
+
+## How it works
+
+1. Drop an image onto the canvas, or click to choose a file.
+2. Set the width, height and output format (WebP, JPEG or PNG). Toggle aspect-ratio lock as needed.
+3. For JPEG/WebP, choose a quality level to control compression.
+4. Click Process, then Download the result. All processing happens locally in your browser via the Canvas API.
+5. Optionally choose Generate alt-text to send a resized image to external AI providers.
+
+## Privacy
+
+Core image editing runs locally. Optional AI captions send a resized image to external providers only on request. Background removal downloads an on-device model when requested. No account is required. Canvas re-encoding strips the original EXIF metadata from exported images.
+
+## Tech
+
+- Client-only Astro site (static output), zero server-side image handling.
+- React island for the interactive image studio.
+- Canvas API for resize, crop, compress, convert and EXIF stripping.
+- `browser-image-compression` for quality-controlled compression.
+- Optional external AI alt-text through `@chirag127/oriz-ai`, initiated by the user.
+- Shared `@chirag127/*` design-system packages (oz-tokens-base, oz-chrome, oz-file) for tokens, chrome and file handling.
+- PWA — installable, works offline.
+- Hosted on Cloudflare Pages at https://oriz.in/apps/images/.
+
+## FAQ
+
+**Do my images get uploaded?** Core editing stays local. Generate alt-text sends a resized image to external AI providers only when selected.
+
+**Do I need an account?** No signup, no login, free.
+
+**Is it really free?** The app is free and open source (MIT). Optional external AI availability is not guaranteed.
+
+**Which formats are supported?** Import common raster images; export to WebP, JPEG or PNG.
+
+**Does it remove metadata?** Yes — exporting through the canvas strips EXIF orientation, GPS and camera data.
+
+**Can I install it?** Yes, it is a PWA and can be installed to your device and used offline.

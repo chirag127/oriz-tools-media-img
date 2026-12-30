@@ -1,0 +1,60 @@
+{
+  "lockSha256": "4c7a87a2639c7a90062b5ac0c68a753c7fef6f4fced12ef7304b2f140246aa66",
+  "matching": 919,
+  "missing": [
+    {
+      "path": "node_modules/@bruits/satteri-wasm32-wasi/node_modules/@emnapi/core",
+      "optional": true
+    },
+    {
+      "path": "node_modules/@bruits/satteri-wasm32-wasi/node_modules/@emnapi/runtime",
+      "optional": true
+    },
+    {
+      "path": "node_modules/@bruits/satteri-wasm32-wasi/node_modules/@emnapi/wasi-threads",
+      "optional": true
+    },
+    {
+      "path": "node_modules/@emnapi/core",
+      "optional": true
+    },
+    {
+      "path": "node_modules/@emnapi/runtime",
+      "optional": true
+    },
+    {
+      "path": "node_modules/@emnapi/wasi-threads",
+      "optional": true
+    },
+    {
+      "path": "node_modules/@img/sharp-wasm32",
+      "optional": true
+    },
+    {
+      "path": "node_modules/@img/sharp-wasm32/node_modules/@emnapi/runtime",
+      "optional": true
+    },
+    {
+      "path": "node_modules/@napi-rs/wasm-runtime",
+      "optional": true
+    },
+    {
+      "path": "node_modules/@tybys/wasm-util",
+      "optional": true
+    },
+    {
+      "path": "node_modules/miniflare/node_modules/@emnapi/runtime",
+      "optional": true
+    },
+    {
+      "path": "node_modules/miniflare/node_modules/@img/sharp-wasm32",
+      "optional": true
+    }
+  ],
+  "different": [],
+  "binding": {
+    "bytes": 29033984,
+    "sha256": "bab9e08507303084e1a954ca35813eac87bc0485c2c8f41a5f12d6a2c430ad61",
+    "native": "loaded"
+  }
+}

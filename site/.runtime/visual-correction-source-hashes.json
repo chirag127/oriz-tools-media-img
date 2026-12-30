@@ -1,0 +1,27 @@
+{
+  "scope": "Selected corrected source files; not a complete worktree inventory",
+  "hashes": {
+    "oriz-tools-design-color/site/astro.config.mjs": "0dd7a055b28510ccefa4ec35f084930b62e60909cb2261740ab39c2f3cd0db9b",
+    "oriz-tools-design-color/site/src/components/PaletteGen.tsx": "70e959a99fcdbe3a928ad095aa99e5cd4a30822920ded11b11c60e47a4bf5759",
+    "oriz-tools-design-color/site/src/layouts/Layout.astro": "c31f967ef4c57602a2bcfa776bbdf136cdd51a0344637666ad3c802d9fec76bb",
+    "oriz-tools-design-color/site/public/THIRD_PARTY_NOTICES.txt": "c661b6cbf7204b5f6f0c12b3ed0460d472da475c43886aa10da3712cd6861c2f",
+    "oriz-tools-design-color/site/tests/ai.test.ts": "29e67c053f9cc523e3e13521e72283a2484ee794fd621d7bc3b66ad41e54a8b1",
+    "oriz-tools-design-diagram/site/astro.config.mjs": "792fec1464089e75c3c742fb02568faa9d1754fbe2f975f37937c9a75a5039ae",
+    "oriz-tools-design-diagram/site/src/lib/mermaid.ts": "b719472d119280d3bb5f158b351974dcb137ed956989aeb20421391d831f9783",
+    "oriz-tools-design-diagram/site/src/layouts/Base.astro": "65fbb3dc872f5cdcb6e2d5456b93bb483dcb385fc0a0ef9ec0490f9fdc26415d",
+    "oriz-tools-design-diagram/site/public/THIRD_PARTY_NOTICES.txt": "4a683f842bed99d0c45de2a33228ba2ad961dfc765657e0f4a6f47f86441e3c7",
+    "oriz-tools-design-diagram/site/tests/mermaid-resource.test.ts": "c61e51dd5c1232783291cf08f03d3e439af48425062a38814016f83e0f9b21ef",
+    "oriz-tools-design-diagram/site/tests/mermaid-theme.test.ts": "079e3f7a384b3e2d6a4fdcfa712f567c1d6000cbb5667414453943b9a79b0dfe",
+    "oriz-tools-design-diagram/site/tests/mermaid-resources.browser.mjs": "03774c8b46f1023f4c8a45b8a615bb20f1007448397f79c5c2d84492482a8179",
+    "oriz-tools-generators-qr/site/astro.config.mjs": "e79d244d77b06ebbdf79c6d1e26ccfae1115c5ec21fd88f0cbdfba21f8220a1e",
+    "oriz-tools-generators-qr/site/src/layouts/Base.astro": "87442f4171da161381264dccffefb2e45f2ef386ad82eae32325ed47aa8dad4c",
+    "oriz-tools-generators-qr/site/public/THIRD_PARTY_NOTICES.txt": "a8f61c82f7b16652b5c269306389bb88a254d1aefd64c52a183beea776595691",
+    "oriz-tools-media-img/site/astro.config.mjs": "6b52a38ba7ab271b92e9c4184a7bae266a89010db3e1005791b0419bdedcd0be",
+    "oriz-tools-media-img/site/src/components/Studio.tsx": "9e24eb2e29705e63b689ee3699b19fc45957dbe1b21c6738ec46acf25874bf98",
+    "oriz-tools-media-img/site/src/lib/generations.ts": "0265b93686dadfd0ff3b9243c1a1ba5e87a81b6e45e92bdf456ec89703511572",
+    "oriz-tools-media-img/site/src/layouts/Base.astro": "382d5456824c96426013777d743088cfdfe42aefc464c85c89186bc4c60f0c69",
+    "oriz-tools-media-img/site/public/THIRD_PARTY_NOTICES.txt": "a73dfbe81296a4156e0cd84117a351da78e4e8ca8e4605bf080e71de447621db",
+    "oriz-tools-media-img/site/tests/generations.test.ts": "41a3105b06e340c8531db4b288d4a5b2b1277ec7768d3ad5d33abb29e1424fc7",
+    "oriz-tools-media-img/site/tests/studio-mounted.mjs": "db3a30a83ada8e749b140f3f5fc870950692bffc0d82858889bfce26a622bf02"
+  }
+}

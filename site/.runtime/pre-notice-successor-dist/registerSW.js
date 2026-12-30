@@ -1,0 +1,1 @@
+`serviceWorker`in navigator&&navigator.serviceWorker.register(`/apps/images/sw.js`,{scope:`/apps/images/`,type:`classic`,updateViaCache:`imports`});

@@ -59,15 +59,17 @@ export default defineConfig({
         ],
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,ico,png,svg,webmanifest,woff,woff2}'],
+        globPatterns: ['**/*.{js,css,html,ico,png,svg,webmanifest,woff,woff2}', 'THIRD_PARTY_NOTICES.txt'],
         navigateFallback: '/apps/images/',
         navigateFallbackAllowlist: [/^\/apps\/images\//],
-        navigateFallbackDenylist: [/^\/apps\/images\/(?:api|\.well-known)(?:[/?]|$)/],
+        // These exact legacy paths are redirected by the composite host, not the app.
+        navigateFallbackDenylist: [/^\/apps\/images\/(?:api|\.well-known)(?:[/?]|$)/, /^\/apps\/images\/THIRD_PARTY_NOTICES\.txt(?:[?]|$)/, /^\/apps\/images\/(?:qr|alt-text|ai-generate|compress)\/?(?:\?|$)/],
         runtimeCaching: [
           {
             urlPattern: ({ url }) => url.origin === self.location.origin
               && url.pathname.startsWith('/apps/images/')
-              && !/^\/apps\/images\/(?:api|\.well-known)(?:\/|$)/.test(url.pathname),
+              && !/^\/apps\/images\/(?:api|\.well-known)(?:\/|$)/.test(url.pathname)
+              && !/^\/apps\/images\/(?:qr|alt-text|ai-generate|compress)\/?$/.test(url.pathname),
             handler: 'NetworkFirst',
             options: {
               cacheName: 'oriz-app-images-runtime',
